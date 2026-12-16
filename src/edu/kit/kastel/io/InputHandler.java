@@ -87,21 +87,17 @@ public class InputHandler {
             }
         }
 
-        if (line.matches(COMMAND_DEBUG)) {
-            return this.parseDebug();
-
-        } else if (line.matches(COMMAND_MOVE_REGEX)) {
-            return this.parseMove(line);
-
-        } else if (line.matches(COMMAND_PATH)) {
-            return this.parsePath();
-        
-        } else if (line.matches(COMMAND_DEBUG_PATH)) {
-            return this.parseDebugPath();
-
-        } else {
-            throw new CommandErrorException();
-        }
+        return switch (line) {
+            case COMMAND_DEBUG -> this.parseDebug();
+            case COMMAND_PATH -> this.parsePath();
+            case COMMAND_DEBUG_PATH -> this.parseDebugPath();
+            default -> {
+                if (line.matches(COMMAND_MOVE_REGEX)) {
+                    yield this.parseMove(line);
+                }
+                throw new CommandErrorException();
+            }
+        };
     }
 
     private Command parseDebugPath() {
