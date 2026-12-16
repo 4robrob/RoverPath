@@ -16,7 +16,7 @@ import edu.kit.kastel.exceptions.CommandErrorException;
  * </ul>
  *
  * @author ucygn
- * @version 0.3.1
+ * @version 1.1
  */
 public class DataAuthority {
 

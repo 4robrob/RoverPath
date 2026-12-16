@@ -10,7 +10,7 @@ package edu.kit.kastel.exceptions;
  * with no detailed message.
  *
  * @author ucygn
- * @version 0.3.1
+ * @version 1.1
  */
 public class CommandErrorException extends Exception {
     /**

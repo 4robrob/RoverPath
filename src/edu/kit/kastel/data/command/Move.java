@@ -14,7 +14,7 @@ import edu.kit.kastel.exceptions.CommandErrorException;
  * If an invalid direction is provided or the rover's position cannot be determined, a CommandErrorException is thrown.
  *
  * @author ucygn
- * @version 0.3.1
+ * @version 1.1
  */
 public class Move implements Command {
     private final DataAuthority dataAuthority;

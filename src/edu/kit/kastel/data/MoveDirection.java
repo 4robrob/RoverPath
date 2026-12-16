@@ -8,7 +8,7 @@ package edu.kit.kastel.data;
  * These directions are used to control the movement of the rover on the terrain grid.
  *
  * @author ucygn
- * @version 0.3.1
+ * @version 1.1
  */
 public enum MoveDirection {
     /**

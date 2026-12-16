@@ -7,7 +7,7 @@ package edu.kit.kastel.exceptions;
  * when obstacles completely block the target or the terrain configuration is invalid.
  *
  * @author ucygn
- * @version 0.3.1
+ * @version 1.1
  */
 public class PathFailException extends Exception {
     /**

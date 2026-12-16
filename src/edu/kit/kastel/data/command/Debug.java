@@ -11,7 +11,7 @@ import edu.kit.kastel.data.DataAuthority;
  * primarily intended for debugging purposes allowing developers to inspect the terrain layout in its current state.
  *
  * @author ucygn
- * @version 0.2.1
+ * @version 1.1
  */
 public class Debug implements Command {
 

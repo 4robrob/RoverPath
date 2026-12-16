@@ -20,7 +20,7 @@ import java.util.List;
  * If no path is found, a PathFailException is thrown.
  *
  * @author ucygn
- * @version 0.4.1
+ * @version 1.1
  */
 public class Path implements Command {
 

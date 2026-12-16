@@ -10,7 +10,7 @@ import edu.kit.kastel.exceptions.SystemExitException;
  * the application.
  *
  *  @author ucygn
- *  @version 0.3.1
+ *  @version 1.1
  */
 public class Quit implements Command {
 

@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class InputHandlerTest {
 
@@ -21,42 +21,33 @@ class InputHandlerTest {
     }
 
     @Test
-    void wrongCommandsGiveAnError() throws SystemExitException {
+    void wrongCommandsGiveAnError() {
         // all of these used to crash the program or were accepted as another command
         String[] inputs = {"new", "new 3", "new a b", "new 3 3 3", "quitfoo"};
         for (String input : inputs) {
             System.setIn(new ByteArrayInputStream((input + "\n").getBytes()));
             InputHandler inputHandler = new InputHandler(new DataAuthority());
-            try {
+            assertThrows(CommandErrorException.class, () -> {
                 inputHandler.parse();
-                fail("there should be an error for: " + input);
-            } catch (CommandErrorException e) {
-                // expected
-            }
+            }, "there should be an error for: " + input);
         }
     }
 
     @Test
-    void hugeTerrainGivesAnErrorInsteadOfOutOfMemory() throws SystemExitException {
+    void hugeTerrainGivesAnErrorInsteadOfOutOfMemory() {
         System.setIn(new ByteArrayInputStream("new 2147483647 2147483647\n".getBytes()));
         InputHandler inputHandler = new InputHandler(new DataAuthority());
-        try {
+        assertThrows(CommandErrorException.class, () -> {
             inputHandler.parse();
-            fail("such a big terrain is not possible");
-        } catch (CommandErrorException e) {
-            // expected
-        }
+        }, "such a big terrain is not possible");
     }
 
     @Test
-    void endOfInputEndsTheProgram() throws CommandErrorException {
+    void endOfInputEndsTheProgram() {
         System.setIn(new ByteArrayInputStream("".getBytes()));
         InputHandler inputHandler = new InputHandler(new DataAuthority());
-        try {
+        assertThrows(SystemExitException.class, () -> {
             inputHandler.parse();
-            fail("without input the program has to end");
-        } catch (SystemExitException e) {
-            // expected
-        }
+        }, "without input the program has to end");
     }
 }

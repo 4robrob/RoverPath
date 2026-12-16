@@ -14,7 +14,7 @@ import static edu.kit.kastel.data.TerrainSymbols.VALID_TERRAIN_SYMBOLS;
  * must be present on the map.
  *
  *  @author ucygn
- *  @version 0.3.1
+ *  @version 1.1
  */
 public class New implements Command {
 

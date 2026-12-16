@@ -3,7 +3,7 @@ package edu.kit.kastel.data;
 /**
  * Static final class to expose VALID_TERRAIN_SYMBOLS.
  * @author ucygn
- * @version 0.1
+ * @version 1.1
  */
 public final class TerrainSymbols {
     /**

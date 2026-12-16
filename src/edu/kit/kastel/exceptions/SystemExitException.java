@@ -8,7 +8,7 @@ package edu.kit.kastel.exceptions;
  * due to critical conditions.
  *
  * @author ucygn
- * @version 0.2.1
+ * @version 1.1
  */
 public class SystemExitException extends Exception {
     /**

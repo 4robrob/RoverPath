@@ -19,7 +19,7 @@ import java.util.List;
  * printed row by row to the console.
  *
  * @author ucygn
- * @version 0.4.1
+ * @version 1.1
  */
 public class DebugPath implements Command {
 

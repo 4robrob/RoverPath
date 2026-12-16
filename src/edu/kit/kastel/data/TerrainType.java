@@ -8,7 +8,7 @@ package edu.kit.kastel.data;
  * special states like containing the rover or the target.
  *
  * @author ucygn
- * @version 0.3.1
+ * @version 1.1
  */
 public enum TerrainType {
     /**

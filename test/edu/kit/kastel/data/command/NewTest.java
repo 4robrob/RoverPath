@@ -6,7 +6,7 @@ import edu.kit.kastel.exceptions.CommandErrorException;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class NewTest {
 
@@ -18,34 +18,25 @@ class NewTest {
 
     @Test
     void terrainWithoutRoverIsRejected() {
-        try {
+        assertThrows(CommandErrorException.class, () -> {
             TestHelper.createDataAuthority("  x");
-            fail("a terrain without rover must not be accepted");
-        } catch (CommandErrorException e) {
-            // expected
-        }
+        }, "a terrain without rover must not be accepted");
     }
 
     @Test
     void terrainWithTwoTargetsIsRejected() {
-        try {
+        assertThrows(CommandErrorException.class, () -> {
             TestHelper.createDataAuthority("Rxx");
-            fail("a terrain with two targets must not be accepted");
-        } catch (CommandErrorException e) {
-            // expected
-        }
+        }, "a terrain with two targets must not be accepted");
     }
 
     @Test
     void wrongNewKeepsTheOldTerrain() throws CommandErrorException {
         DataAuthority dataAuthority = TestHelper.createDataAuthority("R x");
         New newCommand = new New(3, 1, TestHelper.toTerrain("  x"), dataAuthority);
-        try {
+        assertThrows(CommandErrorException.class, () -> {
             newCommand.execute();
-            fail("a terrain without rover must not be accepted");
-        } catch (CommandErrorException e) {
-            // expected
-        }
+        }, "a terrain without rover must not be accepted");
         // used to be overwritten by the wrong terrain
         assertArrayEquals(TestHelper.toTerrain("R x"), dataAuthority.terrain);
     }

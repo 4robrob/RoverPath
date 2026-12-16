@@ -20,7 +20,7 @@ import edu.kit.kastel.io.InputHandler;
  * The program stops when the "quit" command is received, which triggers a system termination.
  *
  * @author ucygn
- * @version 0.2.2
+ * @version 1.0
  */
 public final class Main {
     private static final String COMMAND_ERROR_EXCEPTION_OUTPUT = "ERROR";
