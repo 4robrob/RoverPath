@@ -11,7 +11,7 @@ You describe a 2D map, drive the rover around by hand, or let the program find t
 Originally a university assignment. I added tests, fixed a few bugs I found with them
 and set the project up with Maven.
 
-## ✨ Features
+## Features
 
 - Create a map of any size from text input
 - Move the rover step by step (it stops in front of walls and at the map border)
@@ -19,7 +19,7 @@ and set the project up with Maven.
 - Show the path directly in the map (`debug-path`)
 - Errors never crash the program, they just print `ERROR` or `FAIL`
 
-## 🗺️ The map
+## The map
 
 The map is entered row by row. One character is one field.
 
@@ -34,7 +34,7 @@ The map is entered row by row. One character is one field.
 A valid map has exactly **one** rover and **one** target.
 `x` is the column (to the right), `y` is the row (downwards), the top left field is `(0, 0)`.
 
-## ⌨️ Commands
+## Commands
 
 | Command | What it does |
 |---------|--------------|
@@ -51,7 +51,7 @@ Output of the program:
 - `FAIL` if the target cannot be reached
 - `ERROR` for an invalid command or a command that cannot be executed (for example a command before the first `new`)
 
-## 📟 Example
+## Example
 
 Input:
 
@@ -96,7 +96,7 @@ ERROR
 
 The wall in the middle forces a detour, so the rover needs 8 steps instead of 4.
 
-## 🧠 How it works
+## How it works
 
 ```mermaid
 flowchart LR
@@ -117,7 +117,7 @@ flowchart LR
   All steps cost the same, so BFS always finds a shortest path.
   The running time is O(width × height), because every field is visited at most once.
 
-## 📁 Project structure
+## Project structure
 
 ```
 .
@@ -132,7 +132,7 @@ flowchart LR
 └── test/edu/kit/kastel    JUnit tests
 ```
 
-## 🔧 Build and run
+## Build and run
 
 You need a JDK (17 or newer) and [Maven](https://maven.apache.org/).
 
@@ -148,7 +148,7 @@ Then type the commands from above. Input can also be piped in:
 java -jar target/rover-1.0.jar < commands.txt
 ```
 
-## ✅ Tests
+## Tests
 
 The tests use JUnit 5 and run with `mvn test`. They check for example:
 
@@ -161,7 +161,7 @@ The tests use JUnit 5 and run with `mvn test`. They check for example:
 Some of these tests show bugs that were in the first version, for example a failed `new` overwrote the old map,
 and a map without a rover caused a `NullPointerException`.
 
-## 🔍 What I would improve
+## What I would improve
 
 - `DataAuthority.terrain` is a public field. It should be private with getter methods.
 - `Move` and `getTerrainType` contain duplicated code.
