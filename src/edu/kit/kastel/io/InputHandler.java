@@ -29,7 +29,7 @@ import static edu.kit.kastel.data.TerrainSymbols.VALID_TERRAIN_SYMBOLS;
  *     <li>quit: Exits the program.</li>
  *     <li>debug: Outputs the current map with the updated rover position.</li>
  *     <li>up, down, left, right [steps]: Moves the rover in the specified direction, until the rover moved the
- *     number of steps, or it detects an obstacle on the field in front of him..</li>
+ *     number of steps, or it detects an obstacle on the field in front of him.</li>
  *     <li>path: Computes the path to the target, outputs the number of necessary move commands and the
  *     corresponding commands in the right order.</li>
  *     <li>debug-path: Outputs the current map with the updated rover position and shows a visualized path to the target,

@@ -9,7 +9,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class SolutionTreeTest {
 
@@ -45,11 +45,7 @@ class SolutionTreeTest {
     void noRoverGivesAnErrorInsteadOfACrash() {
         DataAuthority dataAuthority = new DataAuthority();
         dataAuthority.terrain = TestHelper.toTerrain("  x");
-        try {
-            new SolutionTree(dataAuthority);
-            fail("without a rover there is no start for the search");
-        } catch (CommandErrorException e) {
-            // expected
-        }
+        assertThrows(CommandErrorException.class, () -> new SolutionTree(dataAuthority),
+                "without a rover there is no start for the search");
     }
 }
