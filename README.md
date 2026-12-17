@@ -1,4 +1,4 @@
-# 🚙 RoverPath
+# RoverPath
 
 ![Java](https://img.shields.io/badge/Java-17-orange)
 ![Build](https://img.shields.io/badge/build-Maven-blue)
